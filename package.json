@@ -1,0 +1,44 @@
+{
+  "name": "dogovorilis",
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "lint": "eslint",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "mock-llm": "node scripts/mock-llm.mjs",
+    "cf:build": "opennextjs-cloudflare build",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "check:model": "vitest run --mode model"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.6.0",
+    "@opennextjs/cloudflare": "^1.21.2",
+    "docx": "^9.21.0",
+    "next": "16.5.3",
+    "pdfmake": "^0.3.16",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^22.20.8",
+    "@types/pdfmake": "^0.3.6",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.177.0"
+  }
+}

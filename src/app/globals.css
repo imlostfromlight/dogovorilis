@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+/* Один акцент на всё приложение: жёлтый маркер, которым выделяют в распечатке. */
+:root {
+  color-scheme: light dark;
+  --sheet: light-dark(#ffffff, #191a1c);
+  --desk: light-dark(#f0efec, #101112);
+  --ink: light-dark(#17181a, #f1f0ed);
+  --ink-soft: light-dark(#5c5d60, #a9a8a4);
+  --rule: light-dark(#dcdad5, #34353a);
+  --marker: #ffe04a;
+  --marker-soft: light-dark(#fff6c9, #433c14);
+  --danger: light-dark(#b3261e, #ff9b91);
+}
+
+@theme inline {
+  --color-sheet: var(--sheet);
+  --color-desk: var(--desk);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-rule: var(--rule);
+  --color-marker: var(--marker);
+  --color-marker-soft: var(--marker-soft);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-golos), system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--sheet);
+    color: var(--ink);
+    font-family: var(--font-golos), system-ui, sans-serif;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html,
+    .pane {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+.marker-stroke {
+  transform: translateX(-100%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marker-stroke {
+    animation: marker-stroke 2.4s ease-in-out infinite;
+  }
+}
+
+@keyframes marker-stroke {
+  45%,
+  60% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
